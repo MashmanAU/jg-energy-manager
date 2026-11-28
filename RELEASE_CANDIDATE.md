@@ -1,4 +1,4 @@
-# JG Energy Manager v0.3.4 — Release Candidate
+# JG Energy Manager v0.3.5 — Release Candidate
 
 **Status: validation candidate only — not approved for installation or live charger control.**
 
@@ -13,7 +13,9 @@ A locally generated archive or a red/absent GitHub workflow result is not approv
 
 ## Local release-candidate validation
 
-- 77 deterministic planner, configuration, actuator, session, metadata and policy tests passed.
+- 79 deterministic planner, configuration, actuator, session, metadata and policy tests passed.
+- A migrated v0.3.3-style config entry now constructs the real coordinator, resolves all four deadline-hysteresis settings and completes a full refresh without the v0.3.4 `NameError`.
+- The built-archive Home Assistant gate now imports the packaged coordinator and executes the deadline settings in addition to retaining the complete Probatio-backed config flow.
 - Package validation, Python compilation, JSON parity, sensitive-file checks, release archive construction and duplicate/legacy-schema archive checks passed.
 - The supplied `history (2).csv` contained 135 transitions between `deadline_recovery` and `impossible_target`, including 67 impossible-target entries. Reconstructing the buffered-deadline boundary showed entry deficits of approximately 0.001-0.020 kWh, well below the new 0.20 kWh default entry margin. A regression test retains a representative consecutive 10-second sequence from that pattern and confirms it no longer enters `impossible_target` or steps down from 32 A.
 - Existing regressions still confirm immediate fine-grained post-peak current reductions and the v0.3.3 battery-headroom-aware 6 A hold/stop behaviour.

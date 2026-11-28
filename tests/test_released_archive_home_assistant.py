@@ -260,3 +260,20 @@ def test_built_archive_samples_preexisting_zero_states_without_events(tmp_path):
     assert first.valid and reload.valid
     assert reload.numeric("charger_power") == 0.0
     assert reload.text("charger_status") == "A"
+
+
+def test_built_archive_coordinator_resolves_deadline_hysteresis_settings(tmp_path):
+    """Import and execute the release coordinator path under pinned Home Assistant."""
+    flow_module = _load_release(tmp_path)
+    package = flow_module.__package__
+    coordinator_module = importlib.import_module(f"{package}.coordinator")
+    const_module = sys.modules[f"{package}.const"]
+
+    coordinator = object.__new__(coordinator_module.JGEnergyCoordinator)
+    coordinator.settings = dict(const_module.DEFAULTS)
+    settings = coordinator.planner_settings()
+
+    assert settings.deadline_impossible_enter_margin_kwh == 0.20
+    assert settings.deadline_impossible_exit_margin_kwh == 0.25
+    assert settings.deadline_max_hold_current_margin_a == 2.0
+    assert settings.deadline_max_hold_s == 60.0

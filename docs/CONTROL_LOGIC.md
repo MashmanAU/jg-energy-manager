@@ -1,4 +1,4 @@
-# Control logic - v0.3.4
+# Control logic - v0.3.5
 
 ## Safety and session boundaries
 
@@ -49,6 +49,6 @@ A start acknowledges only after physical status/power confirms charging. A stop 
 - **Solar Only** - genuine no-grid, no-battery-discharge charging only; deadline recovery is disabled.
 - **Off** - stop charging.
 
-## Explicitly excluded from v0.3.4
+## Explicitly excluded from v0.3.5
 
 There is no site import-limit controller, AlphaESS write control or automatic second-charger actuation. Charger 2 remains parked with diagnostic mappings only.

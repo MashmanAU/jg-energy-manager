@@ -60,10 +60,17 @@ def test_runtime_migrates_legacy_override_values_to_operating_modes():
     assert '"force_off": "off"' in text
 
 
-def test_config_entry_migration_adds_charging_states_without_replacing_ids():
+def test_config_entry_migration_adds_control_defaults_without_replacing_ids():
     source = (ROOT / "custom_components" / "jg_energy_manager" / "__init__.py").read_text()
     assert "async_migrate_entry" in source
-    assert "CONF_CHARGING_STATES" in source
+    for constant in (
+        "CONF_CHARGING_STATES",
+        "CONF_DEADLINE_IMPOSSIBLE_ENTER_MARGIN_KWH",
+        "CONF_DEADLINE_IMPOSSIBLE_EXIT_MARGIN_KWH",
+        "CONF_DEADLINE_MAX_HOLD_CURRENT_MARGIN_A",
+        "CONF_DEADLINE_MAX_HOLD_S",
+    ):
+        assert constant in source
     entity_source = (ROOT / "custom_components" / "jg_energy_manager" / "entity.py").read_text()
     assert 'f"{coordinator.config_entry.entry_id}_{key}"' in entity_source
 

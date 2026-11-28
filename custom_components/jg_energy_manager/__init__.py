@@ -5,7 +5,16 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from .const import CONF_CHARGING_STATES, DEFAULTS, DOMAIN, PLATFORMS
+from .const import (
+    CONF_CHARGING_STATES,
+    CONF_DEADLINE_IMPOSSIBLE_ENTER_MARGIN_KWH,
+    CONF_DEADLINE_IMPOSSIBLE_EXIT_MARGIN_KWH,
+    CONF_DEADLINE_MAX_HOLD_CURRENT_MARGIN_A,
+    CONF_DEADLINE_MAX_HOLD_S,
+    DEFAULTS,
+    DOMAIN,
+    PLATFORMS,
+)
 from .coordinator import JGEnergyCoordinator
 
 
@@ -26,10 +35,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: JGEnergyConfigEntry) -> 
 
 async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Migrate existing entries without replacing stable entity unique IDs."""
-    if entry.version < 2:
-        data = dict(entry.data)
+    data = dict(entry.data)
+    version = entry.version
+    if version < 2:
         data.setdefault(CONF_CHARGING_STATES, DEFAULTS[CONF_CHARGING_STATES])
-        hass.config_entries.async_update_entry(entry, data=data, version=2)
+        version = 2
+    if version < 3:
+        for key in (
+            CONF_DEADLINE_IMPOSSIBLE_ENTER_MARGIN_KWH,
+            CONF_DEADLINE_IMPOSSIBLE_EXIT_MARGIN_KWH,
+            CONF_DEADLINE_MAX_HOLD_CURRENT_MARGIN_A,
+            CONF_DEADLINE_MAX_HOLD_S,
+        ):
+            data.setdefault(key, DEFAULTS[key])
+        version = 3
+    if version != entry.version or data != entry.data:
+        hass.config_entries.async_update_entry(entry, data=data, version=version)
     return True
 
 

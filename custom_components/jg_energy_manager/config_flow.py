@@ -308,7 +308,7 @@ def _secondary_schema(defaults: dict[str, Any]) -> vol.Schema:
 class JGEnergyConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # noqa: F405
     """Configure a JG Energy Manager instance."""
 
-    VERSION = 2
+    VERSION = 3
 
     def __init__(self) -> None:
         self._data: dict[str, Any] = dict(DEFAULTS)  # noqa: F405

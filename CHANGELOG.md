@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.5 - 2026-11-28
+
+- Fixed the v0.3.4 startup failure by importing all four deadline-hysteresis constants used by the coordinator planner-settings path.
+- Migrated existing version-2 entries to version 3 with explicit defaults for impossible-target entry/exit margins and maximum-output release margin/dwell, without changing entity unique IDs.
+- Added regressions that migrate a representative v0.3.3 config entry, construct the real coordinator, call `planner_settings()`, and complete a full coordinator refresh.
+- Extended the packaged Home Assistant gate to import the built coordinator and execute all four deadline-hysteresis settings while retaining the end-to-end config-flow validation.
+- Preserved v0.3.3 battery-aware 6 A hold/stop behaviour and all v0.3.4 deadline hysteresis.
+
 ## 0.3.4 - 2026-11-26
 
 - Added deadline-feasibility hysteresis: `impossible_target` now requires a configurable 0.20 kWh deficit and remains latched until a configurable 0.25 kWh achievable-energy margin is restored.

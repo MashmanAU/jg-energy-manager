@@ -4,14 +4,14 @@ param(
     [string]$Remote = "origin",
     [string]$Branch = "main",
     [string]$RemoteUrl = "https://github.com/MashmanAU/jg-energy-manager.git",
-    [string]$CommitMessage = "Release v0.3.4",
+    [string]$CommitMessage = "Release v0.3.5",
     [switch]$NoPush,
     [switch]$ForceTag
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$ExpectedVersion = "0.3.4"
+$ExpectedVersion = "0.3.5"
 
 function Write-Step([string]$Message) {
     Write-Host "`n==> $Message" -ForegroundColor Cyan
